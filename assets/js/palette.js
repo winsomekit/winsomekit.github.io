@@ -19,6 +19,7 @@
   // MD3 动态卡片色阶（只有 data-theme="material" 的样式会引用）
   const MD3 = [
     '--md3-surface','--md3-card','--md3-card-2','--md3-card-3',
+    '--md3-card-4','--md3-card-5','--md3-tool',
     '--md3-card-hi','--md3-card-border','--md3-card-line',
     '--md3-card-ink','--md3-card-soft','--md3-card-shadow'
   ];
@@ -118,7 +119,7 @@
       set('--glass-ink',   '#ffffff');
       set('--glass-soft',  'rgba(255,255,255,.82)');
       set('--glass-faint', 'rgba(255,255,255,.62)');
-      set('--glass-halo',  '0 1px 3px rgba(0,0,0,.85), 0 0 10px rgba(0,0,0,.55)');
+      set('--glass-halo',  '0 1px 0 rgba(0,0,0,.9), 1px 0 0 rgba(0,0,0,.7), -1px 0 0 rgba(0,0,0,.7), 0 -1px 0 rgba(0,0,0,.7)');
       set('--glass-surface','rgba(255,255,255,.1)');
       set('--glass-card',  'rgba(255,255,255,.07)');
       set('--glass-border','rgba(255,255,255,.34)');
@@ -130,7 +131,7 @@
       set('--glass-ink',   '#211826');
       set('--glass-soft',  'rgba(38,26,48,.82)');
       set('--glass-faint', 'rgba(52,38,64,.68)');
-      set('--glass-halo',  '0 1px 2px rgba(255,255,255,.85), 0 0 8px rgba(255,255,255,.55)');
+      set('--glass-halo',  '0 1px 0 rgba(255,255,255,.95), 1px 0 0 rgba(255,255,255,.8), -1px 0 0 rgba(255,255,255,.8), 0 -1px 0 rgba(255,255,255,.8)');
       set('--glass-surface','rgba(255,255,255,.18)');
       set('--glass-card',  'rgba(255,255,255,.1)');
       set('--glass-border','rgba(255,255,255,.58)');
@@ -146,15 +147,19 @@
     if(!hues){ MD3.forEach(k=>root.style.removeProperty(k)); return; }
     const dark = isDark(), set=(k,v)=>root.style.setProperty(k,v);
     const h=hues[0], h2=hues[1], h3=hues[2];
-    const chroma = clamp(30 + sat*34, 40, 60);          // 卡片明显带上壁纸主色
+    const chroma = clamp(34 + sat*38, 46, 64);          // 卡片明显带上壁纸主色
     const drift  = clamp((seedL-.5)*6, -3, 3);          // 壁纸平均亮度让 tone 轻微浮动
-    const tone = d => (dark ? 22 + d : 88 - d) + (dark ? -drift : drift);
+    const tone = d => (dark ? 22 + d : 89 - d) + (dark ? -drift : drift);
     const ink  = dark ? 94 : 12;
 
+    // 每一档同时变「色相」和「亮度」，五类卡片一眼就能看出同出一张壁纸却各不相同
     set('--md3-surface',      tonal(h, chroma*.55, tone(dark ? -4 : 4)));
-    set('--md3-card',         tonal(h, chroma,     tone(0)));
-    set('--md3-card-2',       tonal(h, chroma*.92, tone(6)));
-    set('--md3-card-3',       tonal(h2, chroma*.85,tone(11)));
+    set('--md3-card',         tonal(h,  chroma,     tone(0)));        // 正文 / 默认
+    set('--md3-card-2',       tonal(h,  chroma*.95, tone(7)));        // 文章卡 / 索引
+    set('--md3-card-3',       tonal(h2, chroma*.9,  tone(13)));       // 目录 / Hero
+    set('--md3-card-4',       tonal(h3, chroma*.85, tone(18)));       // 统计 / 一言
+    set('--md3-card-5',       tonal(h2, chroma*1.05,tone(23)));       // 标签 / 小组件
+    set('--md3-tool',         tonal(h,  chroma*.7,  tone(3)));        // 播放器 / 搜索
     set('--md3-card-hi',      `linear-gradient(135deg,${tonal(h2,chroma*1.15,dark?38:99,dark?.3:.6)},${tonal(h3,chroma*.95,dark?30:97,dark?.16:.34)} 46%,transparent 74%)`);
     set('--md3-card-border',  tonal(h, chroma*.75, dark?38:76, dark?.65:.85));
     set('--md3-card-line',    tonal(h, 16, dark?80:44, dark?.24:.26));

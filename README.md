@@ -49,6 +49,8 @@ push 之后会发生两件事：
 仓库里自带几首轻音乐盒风格的演示曲；`config.js` 当前指向 `assets/music/demo1.mp3`（包内附了一首占位演示曲，换成你自己的同名文件即可）。
 
 播放器按钮：⏮ 上一首 / ▶ 播放暂停 / ⏭ 下一首 / 🔁 循环（列表循环 → 单曲循环 → 不循环）/ 🔀 随机 / 播放列表。
+- **音量条**在控制按钮下方单独占一整行，右侧带 `70%` 数字指示，图标随音量切 🔇/🔉/🔊。
+- **悬浮球**：播放器头部新增圆形按钮，点一下把整个播放器收成左下角 62px 悬浮球，**球壳就是圆环播放进度条**（随播放推进），球心显示封面并在播放时轻轻晃动；点球或点顶栏音符即展开回来。球模式下音乐照常播放、跨页也不中断。
 
 **这次修掉的播放问题**
 
@@ -78,8 +80,8 @@ push 之后会发生两件事：
   - 也支持 `.webp / .png / .jpeg / .avif`，以及 `background.jpg` 等备用名；`assets/js/config.js` 的 `background.pc` / `background.mobile` 里 `candidates` 可增删探测文件名，`image` 填具体路径或 https 链接直接启用、填 `'none'` 强制关闭。
   - 其它可调：`breakpoint`（默认 720px，小于此宽度用手机图）、`position` / `size` / `blur` 调位置、缩放和轻微模糊；`veil` 是柔纱浓度（0~1，浅色叠白、深色叠暗，保证文字可读）。
   - **动态取色**：站点三个强调色（`--accent` / `--accent2` / `--accent3`）从「当前正在显示的那张图」自动提取主色相生成，PC 与手机可以给出不同的配色；取色只统计 `background-size:cover` 裁切后真正可见的那一块，所以判断依据就是访客看到的画面；明暗切换会重算亮度，取色失败静默回到默认粉蓝绿（`assets/js/palette.js`）。
-  - **液态玻璃文字自适应**：取色时同时算可见区域的平均感知亮度——**背景暗就白字、反之黑字**（`--glass-ink` / `--glass-soft` / `--glass-faint`），并配同向描边光晕（暗背景黑晕、亮背景白晕）、亮/暗两套面板折射色，保证任意壁纸上文字都对比鲜明；强调色也跟着抬亮或压深。
-  - **MD3 卡片跟着壁纸变色（Monet）**：Material 3 主题下，`palette.js` 用壁纸主色相 + 平均亮度/饱和度生成一整套明显带色的 tonal 容器色阶（`--md3-card` / `-2` / `-3`、描边、分隔线、卡内文字、阴影与双色淡彩高光）。彩度 40~60%，卡片、统计小卡、索引项、目录按 elevation 依次加深/换色相，一眼就能看出配色来自壁纸；换背景图、跨断点换 PC/手机图、切明暗都会即时重算，卡片有 0.7s 平滑过渡。**MD3 只「取」壁纸的色、不直接露出壁纸**：全屏背景也换成同色系 tonal 面，卡片外的章节标题因此始终清晰。其它两个主题完全不受影响（想让 MD3 也显示壁纸，删掉 `base.css` 里 `body.has-bg .bg-image{opacity:0}` 那行即可）。
+  - **液态玻璃文字自适应（不模糊）**：取色时同时算可见区域的平均感知亮度——**背景暗就白字、反之黑字**（`--glass-ink` / `--glass-soft` / `--glass-faint`），并配**1px 硬描边**光晕（暗背景黑描边、亮背景白描边，没有 `0 0 8px` 那种发光模糊）、亮/暗两套面板折射色，保证任意壁纸上文字都锐利清晰；强调色也跟着抬亮或压深。
+  - **MD3 卡片跟着壁纸变色（Monet）**：Material 3 主题下，`palette.js` 用壁纸主色相 + 平均亮度/饱和度生成一整套明显带色的 tonal 容器色阶（`--md3-card` / `-2` / `-3`、描边、分隔线、卡内文字、阴影与双色淡彩高光）。彩度 46~64%，**所有带圆框的容器**都分到一档：正文/文章头/评论区 → `--md3-card`，文章卡/索引项 → `--md3-card-2`，Hero/目录/上下篇 → `--md3-card-3`，一言卡/统计小卡 → `--md3-card-4`，标签/徽章 → `--md3-card-5`，播放器与搜索浮层 → `--md3-tool`；每档同时换色相与亮度（壁纸三个主色相轮换），一眼就能看出配色来自壁纸且不再只有某一处显紫；换背景图、跨断点换 PC/手机图、切明暗都会即时重算，卡片有 0.7s 平滑过渡。**MD3 同样保留壁纸**，卡片外的章节标题用 tonal 胶囊底（无光晕）保证在花画面上稳定清晰。其它两个主题完全不受影响。
   - **临时换图**（只在你这台设备可见）：左侧栏「背景图」里填图片链接或 `assets/img/xxx.jpg` 点「应用链接」，或点「选本地图片」直接挑一张（自动压到 1920px 存浏览器本地）；「恢复默认」清除。
 - **三套卡片的材质差异**：亚克力磨砂的卡片盖 8px 微模糊（只把背后的图糊一点点），液态玻璃的卡片比面板更透（0.1 不透明度 + 折射高光），Material 3 的卡片用不透明 tonal 面直接完整覆盖、不做任何模糊，且颜色从背景图动态取色（见上）。顶栏/侧栏/播放器不参与这套变化。
 - **回弹手感**：卡片、索引项、搜索结果与上下篇按下微缩、松手 Q 弹一下再跳页（约 150ms）；滚动触底时主视图有一次橡皮筋式回弹。文章页还有独立的返回顶部按钮。
@@ -88,7 +90,8 @@ push 之后会发生两件事：
 
 ## 六、其他可改的地方
 
-`assets/js/config.js` 一站式配置：站点名/头像/简介、导航、一言 API（hitokoto，分类与备用句）、giscus、Live2D CDN、播放列表、GitHub API 兜底开关。
+`assets/js/config.js` 一站式配置：站点名/头像/简介、导航、一言 API（hitokoto，分类与备用句）、giscus、Live2D CDN、播放列表、GitHub API 兜底开关、**自定义字体**。
+- **自定义 TTF**：把 `.ttf / .otf / .woff2 / .woff` 放进 `assets/fonts/`，在 `config.js` 填 `font: { file: '你的字体.ttf', family: 'WinsomeFont', files: [] }` 即可；`font.js` 会自动注入 `@font-face` 并覆盖 `--font`，留空则用系统字体。多字重用 `files: [{file,weight,style}]`。
 
 - 一言：hitokoto v1 语句接口（主站 + 国际站依次尝试），取 `hitokoto / from / from_who`，都失败时用内置备用句。
 - TeX：KaTeX 0.16，`$...$` 与 `$$...$$`，渲染前先把公式抽出来，避免被 Markdown 的下划线/星号破坏。
@@ -104,11 +107,13 @@ assets/css/base.css            色彩、明暗、三套材质变量
 assets/css/app.css             布局与组件
 assets/js/config.js            ★ 你要改的配置都在这
 assets/js/app.js               路由、索引、搜索、主题、一言、评论、统计、背景图、回弹
-assets/js/palette.js           从背景图提取动态强调色 + MD3 tonal 卡片色阶
+assets/js/palette.js           动态强调色 + 玻璃文字自适应 + MD3 tonal 卡片色阶
+assets/js/font.js              可配置 TTF/OTF/WOFF2 字体
 assets/js/music.js             常驻播放器
 assets/js/fireworks.js         点击烟花
 assets/js/live2d.js            shizuku 看板娘
 assets/img/avatar.svg          头像
+assets/fonts/                  ★ 放自定义字体（.ttf 等），配 config.js 的 font
 assets/img/bg-pc.png           ★ PC 背景图（替换同名文件即换成自己的）
 assets/img/bg-mobile.jpeg      ★ 手机背景图
 assets/vendor/                 本地 marked / KaTeX / highlight.js（含字体）

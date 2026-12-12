@@ -10,6 +10,15 @@ window.SITE = {
   since: '2026-12-01',
   avatar: 'assets/img/avatar.svg',
 
+  // ★ 自定义字体：把 .ttf / .otf / .woff2 放进 assets/fonts/ 后填文件名即可
+  //   file 留空 = 用系统字体；也可填完整 https 链接
+  //   多字重可用 files: [{ file:'MyFont-Regular.ttf', weight:400 }, { file:'MyFont-Bold.ttf', weight:700 }]
+  font: {
+    file: '',
+    family: 'WinsomeFont',
+    files: []
+  },
+
   // 忘跑 Actions 时，用 GitHub API 自动发现 blogs/ 里新加的 .md（公开仓库可用）
   githubFallback: true,
 

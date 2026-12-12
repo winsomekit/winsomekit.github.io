@@ -111,6 +111,9 @@
       <div class="music-title" id="music-title" title="">准备播放…</div>
       <div class="music-artist" id="music-artist">Winsome Kitten 的播放列表</div>
     </div>
+    <button class="icon-btn music-collapse" id="music-ball-btn" aria-label="收起为悬浮球" title="收起为悬浮球">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+    </button>
     <button class="icon-btn music-collapse" id="music-list-btn" aria-label="展开播放列表" title="播放列表">
       <svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7M18 10v8M18 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
     </button>
@@ -127,12 +130,25 @@
       <button class="icon-btn" id="music-next" title="下一首">⏭</button>
       <button class="icon-btn mode-btn" id="music-repeat" title="循环模式：列表循环">🔁</button>
       <button class="icon-btn mode-btn" id="music-shuffle" title="随机播放">🔀</button>
+    </div>
+    <div class="volume-row">
+      <span class="vol-ico" id="music-vol-ico" aria-hidden="true">🔊</span>
       <input type="range" id="music-volume" min="0" max="100" value="70" aria-label="音量" title="音量">
+      <span class="vol-num" id="music-vol-num">70%</span>
     </div>
     <div class="playlist" id="playlist"></div>
   </div>
   <audio id="audio" preload="metadata"></audio>
 </section>
+
+<!-- ===== 悬浮球：球壳是圆环播放进度条 ===== -->
+<button class="music-ball" id="music-ball" aria-label="展开音乐播放器" title="展开音乐播放器">
+  <svg class="ball-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="ball-track" cx="32" cy="32" r="29"/>
+    <circle class="ball-progress" id="ball-progress" cx="32" cy="32" r="29"/>
+  </svg>
+  <span class="ball-face" id="ball-face">🎵</span>
+</button>
 
 <!-- ===== 文章页返回顶部 ===== -->
 <button class="back-top" id="back-top" aria-label="返回顶部" title="返回顶部">
@@ -148,6 +164,7 @@
 <script src="assets/vendor/katex.min.js"></script>
 <script src="assets/vendor/highlight.min.js"></script>
 <script src="assets/js/config.js"></script>
+<script src="assets/js/font.js"></script>
 <script src="assets/js/palette.js"></script>
 <script src="assets/js/fireworks.js"></script>
 <script src="assets/js/music.js"></script>

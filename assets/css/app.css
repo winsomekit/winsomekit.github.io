@@ -214,7 +214,14 @@ body.drawer-open .sidebar{ transform:translateX(0); }
 .music-controls .play-btn{ width:38px; height:38px; flex:0 0 38px; font-size:15px; background:linear-gradient(120deg,var(--accent),var(--accent2)); color:#fff; border:0; }
 .music-controls .mode-btn{ font-size:14px; }
 .music-controls .mode-btn.on{ background:color-mix(in srgb,var(--accent) 28%,var(--surface-solid)); border-color:var(--accent); }
-.music-controls #music-volume{ width:56px; flex:0 1 56px; min-width:34px; }
+/* 音量：控制按钮下方单独一整条，右侧带百分比数字 */
+.volume-row{ display:flex; align-items:center; gap:9px; margin-top:11px; padding:0 2px; }
+.volume-row .vol-ico{ font-size:13px; line-height:1; flex:0 0 auto; }
+.volume-row input[type=range]{ flex:1; min-width:0; width:auto; height:6px; }
+.volume-row .vol-num{
+  flex:0 0 38px; text-align:right; font-size:11px; font-weight:700;
+  font-variant-numeric:tabular-nums; color:var(--soft);
+}
 .playlist{ margin-top:10px; max-height:190px; overflow-y:auto; border-top:1px solid var(--line); padding-top:8px; }
 .pl-item{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:9px 10px; border:0; border-radius:12px; background:transparent; color:var(--soft); font-size:12px; }
 .pl-item:hover{ background:color-mix(in srgb,var(--accent) 12%,transparent); color:var(--text); }
@@ -229,7 +236,7 @@ input[type=range]::-moz-range-thumb{ width:13px; height:13px; border:0; border-r
   /* 右边界向左收，让 shizuku 完整落在右下角 */
   .music{ left:12px; right:calc(140px + env(safe-area-inset-right, 0px)); width:auto; min-width:0; max-width:none; bottom:calc(10px + env(safe-area-inset-bottom)); }
   .music-controls{ gap:4px; }
-  .music-controls #music-volume{ width:36px; flex:0 1 36px; min-width:26px; }
+  .volume-row .vol-num{ flex-basis:34px; }
   .playlist{ max-height:150px; }
   .site-foot{ padding-bottom:150px; }
 }
@@ -237,7 +244,6 @@ input[type=range]::-moz-range-thumb{ width:13px; height:13px; border:0; border-r
   /* 极窄屏仍坚持让出右下角给 shizuku，只压缩按钮尺寸 */
   .music-controls .icon-btn{ width:26px; height:26px; flex:0 0 26px; }
   .music-controls .play-btn{ width:34px; height:34px; flex:0 0 34px; }
-  .music-controls #music-volume{ width:24px; flex:0 1 24px; min-width:20px; }
 }
 
 /* ---------- 文章页返回顶部 ---------- */
@@ -268,6 +274,33 @@ input[type=range]::-moz-range-thumb{ width:13px; height:13px; border:0; border-r
 }
 .wk-toast.on{ opacity:1; transform:translate(-50%,0); }
 .music-controls .mode-btn.off{ opacity:.45; }
+
+/* ---------- 悬浮球（球壳 = 圆环播放进度条） ---------- */
+.music-ball{
+  position:fixed; left:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px));
+  width:62px; height:62px; z-index:120; padding:0; display:none; place-items:center;
+  border-radius:50%; border:1px solid var(--border); background:var(--surface);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  box-shadow:var(--shadow); color:var(--text);
+  transition:transform .3s var(--ease), box-shadow .3s;
+}
+body.music-ball-mode .music-ball{ display:grid; }
+body.music-ball-mode .music{ display:none; }
+.music-ball:hover{ transform:scale(1.08); }
+.music-ball:active{ transform:scale(.92); }
+.ball-ring{ position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+.ball-ring circle{ fill:none; }
+.ball-track{ stroke:color-mix(in srgb,var(--soft) 30%,transparent); stroke-width:3; }
+.ball-progress{
+  stroke:var(--accent); stroke-width:3.5; stroke-linecap:round;
+  stroke-dasharray:182.2; stroke-dashoffset:182.2;
+  transition:stroke-dashoffset .25s linear;
+}
+.ball-face{ position:relative; z-index:1; font-size:22px; line-height:1; }
+.music-ball.playing .ball-face{ animation:ballBob 2.2s ease-in-out infinite; }
+@keyframes ballBob{ 50%{ transform:translateY(-2px) rotate(8deg); } }
+@media (max-width:720px){ .music-ball{ left:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- Live2D / 烟花 ---------- */
 #fireworks{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:130; }

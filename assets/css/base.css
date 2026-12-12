@@ -113,9 +113,17 @@
     --shadow:0 1px 2px var(--md3-card-shadow,rgba(0,0,0,.4)), 0 8px 20px var(--md3-card-shadow,rgba(0,0,0,.35));
   }
 }
-/* MD3 只「取」壁纸的色，不直接露出壁纸：避免卡片外文字压在花哨画面上读不清 */
-:root[data-theme="material"] body.has-bg .bg-image{ opacity:0; }
-:root[data-theme="material"] body.has-bg .bg-orbs i{ opacity:.28; }
+/* MD3 同样保留壁纸：卡片外文字用硬描边光晕保证在花画面上依然清晰（不模糊） */
+:root[data-theme="material"] .sec-title{
+  width:fit-content; max-width:100%; padding:6px 14px; border-radius:var(--r-pill);
+  background:var(--md3-card-3,var(--surface));
+  border:1px solid var(--md3-card-line,transparent);
+  box-shadow:0 2px 8px var(--md3-card-shadow,rgba(0,0,0,.12));
+  text-shadow:none;
+}
+:root[data-theme="material"] .sec-title small{ color:var(--md3-card-soft,var(--soft)); }
+:root[data-theme="material"] .site-foot{ text-shadow:var(--glass-halo, 0 1px 0 rgba(255,255,255,.95)); }
+:root[data-theme="material"] body.has-bg .bg-orbs i{ opacity:.24; }
 
 *,*::before,*::after{ box-sizing:border-box; }
 html{ scroll-behavior:smooth; }
@@ -179,23 +187,37 @@ body.has-bg .bg-orbs i{ opacity:.16; }
 }
 .panel::before{ content:""; position:absolute; inset:0; background:var(--card-hi); pointer-events:none; z-index:0; }
 .panel > *{ position:relative; z-index:1; }
-/* MD3：换背景图 / 切明暗时，卡片颜色平滑流动，并按 elevation 分出 tonal 层级 */
+/* MD3：换背景图 / 切明暗时，卡片颜色平滑流动 */
 :root[data-theme="material"] .panel{
   transition:background-color .7s var(--ease), border-color .7s var(--ease),
              box-shadow .35s var(--ease), transform .35s var(--ease);
 }
-:root[data-theme="material"] .stat-item,
+/* 每一类带圆框的容器都分到一档 Monet tonal 色（含正文、目录、统计、一言、播放器） */
+:root[data-theme="material"] .post-body,
+:root[data-theme="material"] .comments,
+:root[data-theme="material"] .panel-block{ background:var(--md3-card,var(--surface)); }
+:root[data-theme="material"] .card,
 :root[data-theme="material"] .index-item,
-:root[data-theme="material"] .pl-item.on{
-  background:var(--md3-card-2,var(--surface));
-}
-:root[data-theme="material"] .card:hover{
-  background:var(--md3-card-2,var(--surface));
-}
+:root[data-theme="material"] .sr-item,
+:root[data-theme="material"] .pl-item.on{ background:var(--md3-card-2,var(--surface)); }
+:root[data-theme="material"] .hero,
 :root[data-theme="material"] .toc,
-:root[data-theme="material"] .comments{
-  background:var(--md3-card-3,var(--surface));
-}
+:root[data-theme="material"] .post-nav a{ background:var(--md3-card-3,var(--surface)); }
+:root[data-theme="material"] .quote-card,
+:root[data-theme="material"] .stat-item{ background:var(--md3-card-4,var(--surface)); }
+:root[data-theme="material"] .tag,
+:root[data-theme="material"] .hero .badges span,
+:root[data-theme="material"] .quote-btns .chip{ background:var(--md3-card-5,var(--surface)); }
+:root[data-theme="material"] .tag{ color:var(--md3-card-ink,var(--text)); border-color:var(--md3-card-line,transparent); }
+:root[data-theme="material"] .stat-item b{ background:none; -webkit-text-fill-color:var(--md3-card-ink,var(--text)); color:var(--md3-card-ink,var(--text)); }
+:root[data-theme="material"] .card:hover{ background:var(--md3-card-3,var(--surface)); }
+:root[data-theme="material"] .index-item:hover,
+:root[data-theme="material"] .sr-item:hover{ background:var(--md3-card-3,var(--surface)); }
+/* 工具类面板也跟着取色，但保持更高不透明度与可读文字 */
+:root[data-theme="material"] .music .panel,
+:root[data-theme="material"] .search-inner.panel{ background:var(--md3-tool,var(--surface)); }
+:root[data-theme="material"] .music .panel::before,
+:root[data-theme="material"] .search-inner.panel::before{ background:none; }
 
 /* 播放器 / 搜索浮层属于工具类面板，保持常规可读性，不参与卡片材质变化 */
 .music .panel, .search-inner.panel{
