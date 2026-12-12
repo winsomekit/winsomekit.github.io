@@ -1,0 +1,232 @@
+/* ============================================================
+ *  base.css · 色彩 / 明暗 / 三套材质主题
+ * ============================================================ */
+:root{
+  --bg:#fdf4fa; --bg2:#eef4ff;
+  --text:#3c2f45; --soft:#857a90; --faint:#a9a0b1;
+  --accent:#ff7fb6; --accent2:#8f9bff; --accent3:#67d8c6;
+  --surface:rgba(255,255,255,.62); --surface-solid:#fffafd;
+  --border:rgba(255,255,255,.75); --line:rgba(120,100,140,.13);
+  --shadow:0 12px 40px rgba(155,110,160,.16), 0 2px 8px rgba(155,110,160,.08);
+  --veil-rgb:255,255,255; --veil-alpha:.18; --bg-blur:0px;
+  --hi:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,0) 55%);
+  --blur:18px; --sat:150%;
+  /* 卡片专用材质：与顶栏/侧栏分开，三套主题各自覆盖 */
+  --card-surface:var(--surface); --card-blur:var(--blur); --card-sat:var(--sat);
+  --card-hi:var(--hi); --card-border:var(--border);
+  --r:18px; --r-lg:26px; --r-pill:999px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+}
+/* 深色变量：手动深色 */
+:root[data-mode="dark"]{
+  --bg:#14101d; --bg2:#101826;
+  --text:#f4ecf8; --soft:#b7aac6; --faint:#8d829c;
+  --accent:#ff9ccd; --accent2:#a9b2ff; --accent3:#7fe6d4;
+  --surface:rgba(38,30,52,.58); --surface-solid:#211a2e;
+  --border:rgba(255,255,255,.12); --line:rgba(255,255,255,.1);
+  --shadow:0 16px 48px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.25);
+  --hi:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);
+  --veil-rgb:20,16,30;
+}
+/* 深色变量：跟随系统 */
+@media (prefers-color-scheme:dark){
+  :root[data-mode="auto"]{
+    --bg:#14101d; --bg2:#101826;
+    --text:#f4ecf8; --soft:#b7aac6; --faint:#8d829c;
+    --accent:#ff9ccd; --accent2:#a9b2ff; --accent3:#7fe6d4;
+    --surface:rgba(38,30,52,.58); --surface-solid:#211a2e;
+    --border:rgba(255,255,255,.12); --line:rgba(255,255,255,.1);
+    --shadow:0 16px 48px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.25);
+    --hi:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);
+    --veil-rgb:20,16,30;
+  }
+}
+
+/* --- 主题 1：亚克力磨砂 Acrylic --- */
+:root[data-theme="acrylic"]{
+  --blur:18px; --sat:155%; --r:18px; --r-lg:26px;
+  --border:rgba(255,255,255,.7);
+  /* 卡片盖微模糊：只把背后的图糊一点点，主体仍看清轮廓 */
+  --card-surface:rgba(255,255,255,.5); --card-blur:8px; --card-sat:135%;
+  --card-hi:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%);
+}
+:root[data-theme="acrylic"][data-mode="dark"]{
+  --border:rgba(255,255,255,.13);
+  --card-surface:rgba(38,30,52,.48); --card-hi:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="acrylic"][data-mode="auto"]{
+    --border:rgba(255,255,255,.13);
+    --card-surface:rgba(38,30,52,.48); --card-hi:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%);
+  }
+}
+
+/* --- 主题 2：iOS 液态玻璃 Liquid Glass ---
+   文字与面板由 palette.js 按壁纸明暗自适应：背景暗 → 白字 + 暗描边光晕，反之黑字 */
+:root[data-theme="glass"]{
+  --blur:26px; --sat:180%; --r:24px; --r-lg:34px;
+  --text:var(--glass-ink,#3c2f45); --soft:var(--glass-soft,#857a90); --faint:var(--glass-faint,#a9a0b1);
+  --line:var(--glass-line,rgba(120,100,140,.16));
+  --surface:var(--glass-surface,rgba(255,255,255,.16));
+  --border:var(--glass-border,rgba(255,255,255,.44));
+  --shadow:var(--glass-shadow,0 20px 60px rgba(160,110,190,.14), inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.16));
+  --hi:var(--glass-hi,linear-gradient(120deg,rgba(255,255,255,.3),rgba(255,190,235,.08) 40%,rgba(160,200,255,.09) 70%,rgba(255,255,255,0)));
+  /* 卡片比面板更透，背景图清晰穿过来，只留折射高光 */
+  --card-surface:var(--glass-card,rgba(255,255,255,.1)); --card-blur:16px; --card-sat:185%;
+  --card-hi:var(--glass-card-hi,linear-gradient(120deg,rgba(255,255,255,.22),rgba(255,190,235,.06) 40%,rgba(160,200,255,.07) 70%,rgba(255,255,255,0)));
+}
+/* 文字描边光晕：暗背景黑晕、亮背景白晕，保证任意壁纸上都读得清 */
+:root[data-theme="glass"] body{ text-shadow:var(--glass-halo,none); }
+:root[data-theme="glass"] pre,
+:root[data-theme="glass"] pre code,
+:root[data-theme="glass"] .katex,
+:root[data-theme="glass"] .katex-display,
+:root[data-theme="glass"] .icon-btn svg{ text-shadow:none; }
+/* 工具类面板（播放器 / 搜索）也用自适应面板色，但不叠卡片高光 */
+:root[data-theme="glass"] .music .panel,
+:root[data-theme="glass"] .search-inner.panel{ box-shadow:var(--glass-shadow,var(--shadow)); }
+
+/* --- 主题 3：Material Design 3（卡片从背景图动态取色） --- */
+:root[data-theme="material"]{
+  --blur:0px; --sat:100%; --r:14px; --r-lg:20px;
+  /* 全屏 tonal 背景也来自壁纸主色（Material You），卡片外文字因此始终有稳定对比 */
+  --bg:var(--md3-surface,#fef7ff); --bg2:var(--md3-surface,#eef4ff);
+  /* 这些值由 palette.js 从当前背景图算出 tonal 色阶后写入；取色失败时回退到默认 MD3 色 */
+  --surface:var(--md3-surface,#f3e8f4); --surface-solid:var(--md3-card,#fff);
+  --text:var(--md3-card-ink,#3c2f45); --soft:var(--md3-card-soft,#857a90);
+  --border:transparent; --line:var(--md3-card-line,rgba(73,60,80,.16));
+  --shadow:0 1px 2px var(--md3-card-shadow,rgba(70,50,80,.14)), 0 6px 16px var(--md3-card-shadow,rgba(70,50,80,.1));
+  --hi:none;
+  /* MD3 卡片用不透明 tonal 面盖住背景，色相/亮度随壁纸与明暗动态变化 */
+  --card-surface:var(--md3-card,var(--surface-solid)); --card-blur:0px; --card-sat:100%;
+  --card-hi:var(--md3-card-hi,none); --card-border:var(--md3-card-border,transparent);
+}
+/* 深色只改背景与阴影；容器与文字由 tonal 色阶按当前模式统一生成 */
+:root[data-theme="material"][data-mode="dark"]{
+  --bg:var(--md3-surface,#141218); --bg2:var(--md3-surface,#141218);
+  --shadow:0 1px 2px var(--md3-card-shadow,rgba(0,0,0,.4)), 0 8px 20px var(--md3-card-shadow,rgba(0,0,0,.35));
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="material"][data-mode="auto"]{
+    --bg:var(--md3-surface,#141218); --bg2:var(--md3-surface,#141218);
+    --shadow:0 1px 2px var(--md3-card-shadow,rgba(0,0,0,.4)), 0 8px 20px var(--md3-card-shadow,rgba(0,0,0,.35));
+  }
+}
+/* MD3 只「取」壁纸的色，不直接露出壁纸：避免卡片外文字压在花哨画面上读不清 */
+:root[data-theme="material"] body.has-bg .bg-image{ opacity:0; }
+:root[data-theme="material"] body.has-bg .bg-orbs i{ opacity:.28; }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; min-height:100vh; font-family:var(--font); color:var(--text);
+  background:var(--bg);
+  background-image:radial-gradient(1200px 700px at 10% -10%,var(--bg2),transparent 70%),
+                   radial-gradient(900px 600px at 100% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.drawer-open{ overflow:hidden; }
+::selection{ background:color-mix(in srgb,var(--accent) 45%,transparent); color:var(--text); }
+a{ color:inherit; text-decoration:none; }
+button,input{ font-family:inherit; }
+button{ cursor:pointer; }
+
+/* 自定义背景图：固定在最底层，柔纱保证文字可读 */
+.bg-image{
+  position:fixed; inset:-24px; pointer-events:none; z-index:0;
+  background-color:var(--bg);
+  background-repeat:no-repeat;
+  background-position:var(--bg-pos,center);
+  background-size:var(--bg-size,cover);
+  filter:blur(var(--bg-blur,0px));
+  opacity:0; transition:opacity .6s var(--ease);
+  transform:scale(1.02);
+}
+.bg-image::after{
+  content:""; position:absolute; inset:0;
+  background:rgba(var(--veil-rgb),var(--veil-alpha,.18));
+}
+body.has-bg .bg-image{ opacity:1; }
+/* PC / 手机各用各的图，由断点切换（JS 只负责填 URL 与取色） */
+.bg-image-mobile{ display:none; }
+@media (max-width:720px){
+  #bg-image-pc{ display:none; }
+  .bg-image-mobile{ display:block; }
+}
+/* 有背景图时收敛自带光斑，避免叠得太花 */
+body.has-bg .bg-orbs i{ opacity:.16; }
+
+/* 背景光斑 */
+.bg-orbs{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.bg-orbs i{ position:absolute; display:block; border-radius:50%; filter:blur(60px); opacity:.5; animation:float 18s var(--ease) infinite alternate; }
+.bg-orbs i:nth-child(1){ width:38vw; height:38vw; left:-8vw; top:-10vw; background:radial-gradient(circle,#ffc4e4,transparent 70%); }
+.bg-orbs i:nth-child(2){ width:32vw; height:32vw; right:-6vw; top:12vh; background:radial-gradient(circle,#bcd2ff,transparent 70%); animation-delay:-5s; }
+.bg-orbs i:nth-child(3){ width:26vw; height:26vw; left:24vw; bottom:-8vw; background:radial-gradient(circle,#c9f5e8,transparent 70%); animation-delay:-9s; }
+.bg-orbs i:nth-child(4){ width:18vw; height:18vw; right:20vw; bottom:6vh; background:radial-gradient(circle,#e6d0ff,transparent 70%); animation-delay:-13s; }
+@keyframes float{ to{ transform:translate3d(4vw,5vh,0) scale(1.15); } }
+
+/* 通用玻璃面板：用卡片专用材质，三套主题各不相同 */
+.panel{
+  background:var(--card-surface);
+  -webkit-backdrop-filter:blur(var(--card-blur)) saturate(var(--card-sat));
+  backdrop-filter:blur(var(--card-blur)) saturate(var(--card-sat));
+  border:1px solid var(--card-border);
+  box-shadow:var(--shadow);
+  border-radius:var(--r);
+  position:relative; overflow:hidden;
+}
+.panel::before{ content:""; position:absolute; inset:0; background:var(--card-hi); pointer-events:none; z-index:0; }
+.panel > *{ position:relative; z-index:1; }
+/* MD3：换背景图 / 切明暗时，卡片颜色平滑流动，并按 elevation 分出 tonal 层级 */
+:root[data-theme="material"] .panel{
+  transition:background-color .7s var(--ease), border-color .7s var(--ease),
+             box-shadow .35s var(--ease), transform .35s var(--ease);
+}
+:root[data-theme="material"] .stat-item,
+:root[data-theme="material"] .index-item,
+:root[data-theme="material"] .pl-item.on{
+  background:var(--md3-card-2,var(--surface));
+}
+:root[data-theme="material"] .card:hover{
+  background:var(--md3-card-2,var(--surface));
+}
+:root[data-theme="material"] .toc,
+:root[data-theme="material"] .comments{
+  background:var(--md3-card-3,var(--surface));
+}
+
+/* 播放器 / 搜索浮层属于工具类面板，保持常规可读性，不参与卡片材质变化 */
+.music .panel, .search-inner.panel{
+  background:var(--surface);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  backdrop-filter:blur(var(--blur)) saturate(var(--sat));
+  border-color:var(--border);
+}
+.music .panel::before, .search-inner.panel::before{ background:var(--hi); }
+
+.icon-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; flex:0 0 34px; padding:0;
+  border:1px solid var(--line); border-radius:var(--r-pill);
+  background:color-mix(in srgb,var(--surface-solid) 55%,transparent); color:var(--text);
+  font-size:15px; line-height:1; transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+}
+.icon-btn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon-btn:hover{ transform:translateY(-2px) scale(1.06); background:color-mix(in srgb,var(--accent) 22%,var(--surface-solid)); box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent); }
+.icon-btn:active{ transform:scale(.92); }
+
+.chip{
+  padding:7px 12px; border-radius:var(--r-pill); border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface-solid) 60%,transparent);
+  color:var(--soft); font-size:12px; font-weight:600; white-space:nowrap;
+  transition:all .25s var(--ease);
+}
+.chip:hover{ color:var(--text); transform:translateY(-1px); }
+.chip.on{ color:#fff; border-color:transparent; background:linear-gradient(120deg,var(--accent),var(--accent2)); box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent); }
+
+/* 标题里的可爱装饰 */
+.sparkle{ background:linear-gradient(100deg,var(--accent),var(--accent2),var(--accent3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }

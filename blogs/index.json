@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-11T22:07:21+00:00",
+  "count": 3,
+  "posts": [
+    {
+      "slug": "hello-world",
+      "file": "blogs/hello-world.md",
+      "title": "玻璃糖果盒开张啦 ✦",
+      "date": "2026-12-12",
+      "tags": [
+        "公告",
+        "生活",
+        "小猫"
+      ],
+      "excerpt": "第一篇文章。这里会放一些可爱又认真的东西：设计笔记、数学、还有随手捡到的一句话。",
+      "cover": "",
+      "words": 385,
+      "plain": "你好呀，欢迎来到玻璃糖果盒 我是 Winsome Kitten 。这个小小的地方被我擦得很亮：亚克力磨砂、iOS 液态玻璃、Material Design 3 三种材质可以随手切换，白天和深色会跟着系统走，也可以自己按按钮定住。 把喜欢的东西，认真地放进玻璃罐里收好。 这里有什么 - 🫧 三套主题 ：点顶栏的调色板图标，或在左侧栏里直接选 - 🌗 明暗 ：跟随系统 / 白天 / 深色，三档循环 - 🔍 搜索与索引 ：标题、标签、正文都能搜，多个关键词用空格隔开 - 📚 独立文件 ：每篇文章都是 里的一个 ，不挤在一个大文件里 - 💬 自由评论 ：基于 GitHub Discussions，登录后就能留言 - 🎵 常驻播放器 ：换页不会断，支持列表循环、单曲循环、随机 - 🎆 点击烟花 ：随便点点看 - 🐾 shizuku ：右下角会陪你读 之后我怎么发新文章 超级简单：在 里新建一个 文件，写好开头的 ，push 上去就好。索引会自动重建，前端也会自己去 GitHub 找新文件，不用改任何 HTML。 一点点数学 行内公式像 a^2 + b^2 = c^2 ，块级公式也完全没问题： int {- infty}^{ infty} e^{-x^2} ,dx = sqrt{ pi} 好啦，去点一下页面，看看烟花 ✨"
+    },
+    {
+      "slug": "liquid-glass-notes",
+      "file": "blogs/liquid-glass-notes.md",
+      "title": "关于亚克力、液态玻璃与 Material 3 的一点笔记",
+      "date": "2026-12-08",
+      "tags": [
+        "设计",
+        "CSS",
+        "笔记"
+      ],
+      "excerpt": "三种材质其实是三套不同的「光怎么穿过界面」的想象，用 CSS 变量切换比重写样式舒服得多。",
+      "cover": "",
+      "words": 414,
+      "plain": "三种材质，三种光的脾气 做这个站的时候，我不想写三套 CSS，只想写 一套变量 。 核心思路 把所有材质差异收敛到几个自定义属性上： 变量 亚克力磨砂 液态玻璃 Material 3 --- --- --- --- 18px 30px 0px 155% 190% 100% 18px 24px 14px 半透明白 更透 + 折射高光 不透明 tonal 面 切换时只要改 ： 明暗跟随系统 时用 覆盖一遍深色变量；手动 / 则直接作用在 上。两种状态都存在 localStorage，刷新不会跳。 小坑： 最好一起设置，否则表单控件和滚动条会突然变成另一个时代的样式。 液态玻璃的「折射感」 单纯 会有点平。我叠了一层对角线渐变高光，再用 阴影描一圈内边缘： Material 3 的克制 M3 那套更在意 tonal surface 与 elevation，而不是透明。所以把模糊关掉、圆角收小、阴影改成两级，颜色靠 派生。切换过去会有种「玻璃突然变成磨砂塑料片」的感觉，很有意思。 --- 下次想试试把点击烟花也做成材质相关的：玻璃主题下粒子带折射，M3 下变成小圆点 ripple 🎆"
+    },
+    {
+      "slug": "tex-and-stardust",
+      "file": "blogs/tex-and-stardust.md",
+      "title": "星屑、傅里叶，和一点点 TeX",
+      "date": "2026-12-03",
+      "tags": [
+        "数学",
+        "TeX",
+        "随笔"
+      ],
+      "excerpt": "博客内容支持 KaTeX：行内公式、块级公式、矩阵与对齐环境都能好好地排出来。",
+      "cover": "",
+      "words": 279,
+      "plain": "星屑散步时想起的公式 昨晚窗外有很薄的一层云，光是散的。忽然想起傅里叶变换其实也是在说：看起来乱七八糟的东西，可以拆成很多干净的圆。 行内与块级 行内写法 ，块级写法用 ： hat{f}( xi) = int {- infty}^{ infty} f(x) ,e^{-2 pi i x xi} ,dx 对齐环境 begin{aligned} sum {n=1}^{ infty} frac{1}{n^2} &= frac{ pi^2}{6} int 0^1 x^2 ,dx &= frac{1}{3} nabla cdot mathbf{E} &= frac{ rho}{ varepsilon 0} end{aligned} 矩阵与好看的符号 mathbf{A} = begin{pmatrix} cos theta & - sin theta sin theta & cos theta end{pmatrix}, qquad ket{ psi} = alpha ket{0} + beta ket{1} 再放一个我很喜欢的小式子，高斯积分： oint { partial Omega} omega = int { Omega} d omega, quad left int a^b f(x) ,dx right le int a^b f(x) ,dx 数学排版好看的时候，连草稿都显得温柔了一点。 写作提示：在 里直接用 和 就行，渲染前会把公式抽出来交给 KaTeX，不会被 Markdown 的下划线和星号弄坏。比如 x 1 x 2 neq x^{ } 也能正常显示 🐾"
+    }
+  ]
+}
